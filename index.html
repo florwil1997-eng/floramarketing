@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Flora Marketing | Publicidad digital para ecommerce</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital@0;1&family=Patrick+Hand&display=swap" rel="stylesheet">
   <style>
     @font-face {
@@ -178,14 +179,26 @@
     .servicios-section { background: var(--beige-oscuro); }
 
     /* ── MÁS TESTIMONIOS ── */
-    .mas-testimonios { background: var(--beige); }
-    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 20px; margin-top: 44px; }
-    .testi-card {
-      background: var(--beige-oscuro); border-radius: 16px; padding: 28px 24px;
-      border-left: 3px solid var(--lila-oscuro);
+    .mas-testimonios { background: var(--beige); overflow: hidden; }
+    .marquee-wrapper { overflow: hidden; margin-top: 44px; }
+    .marquee-track {
+      display: flex; gap: 20px;
+      width: max-content;
+      animation: marquee-scroll 28s linear infinite;
     }
-    .testi-card p { font-family:'Patrick Hand',cursive; font-size:1.08rem; color:var(--ciruela); line-height:1.6; margin-bottom:14px; }
-    .testi-card cite { font-size:.8rem; color:var(--lila-oscuro); font-style:normal; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-track img {
+      width: 260px; height: 420px;
+      object-fit: contain; object-position: top;
+      background: var(--beige-oscuro);
+      border-radius: 16px; flex-shrink: 0;
+      box-shadow: 0 4px 18px rgba(61,43,79,.13);
+      border: 1px solid rgba(61,43,79,.08);
+    }
+    @keyframes marquee-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
 
     /* ── MÁS RESULTADOS ── */
     .mas-resultados { background: var(--ciruela); }
@@ -263,7 +276,7 @@
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo"><img src="logo-transparente.png" alt="flora"></a>
-  <a href="#contacto" class="nav-cta">Hablemos</a>
+  <a href="https://wa.me/5493483463130?text=Hola!%20Vi%20los%20resultados%20de%20Flora%20Marketing%20y%20quiero%20saber%20m%C3%A1s" class="nav-cta" target="_blank">Hablemos</a>
 </nav>
 
 <!-- HERO -->
@@ -278,7 +291,7 @@
       <div class="hero-num-item"><span style="font-size:1.6rem">→</span><span>&nbsp;</span></div>
       <div class="hero-num-item"><span>$19,4M</span><span>en mayo · primer mes</span></div>
     </div>
-    <a href="#contacto" class="hero-btn">Quiero más ventas →</a>
+    <a href="https://wa.me/5493483463130?text=Hola!%20Vi%20los%20resultados%20de%20Flora%20Marketing%20y%20quiero%20saber%20m%C3%A1s" class="hero-btn" target="_blank">Quiero más ventas →</a>
   </div>
 </section>
 
@@ -417,7 +430,13 @@
   <div class="container">
     <p class="section-label">06 / Más clientes, mismos resultados</p>
     <h2 class="section-title">A nuestros clientes sí les están comprando.</h2>
-    <div class="capturas-wa">
+  </div>
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <img src="capturas/mas-testi-1.jpg" alt="Testimonio cliente WhatsApp">
+      <img src="capturas/mas-testi-2.jpg" alt="Testimonio cliente WhatsApp">
+      <img src="capturas/mas-testi-3.jpg" alt="Testimonio cliente WhatsApp">
+      <img src="capturas/mas-testi-4.jpg" alt="Testimonio cliente WhatsApp">
       <img src="capturas/mas-testi-1.jpg" alt="Testimonio cliente WhatsApp">
       <img src="capturas/mas-testi-2.jpg" alt="Testimonio cliente WhatsApp">
       <img src="capturas/mas-testi-3.jpg" alt="Testimonio cliente WhatsApp">
@@ -448,6 +467,10 @@
         <img src="capturas/resultado-facturacion-dic.jpg" alt="Facturación diciembre $27M">
         <p class="captura-desc" style="color:var(--lila);opacity:.7">Facturación en diciembre: $27.290.965</p>
       </div>
+      <div class="captura-item" style="grid-column: 1 / -1;">
+        <img src="capturas/resultado-meta-ads.png" alt="Resultados Meta Ads — 599 ventas, $56,9M facturación, ROAS 10,3x">
+        <p class="captura-desc" style="color:var(--lila);opacity:.7">Meta Ads: 599 ventas generadas · $56.993.606 en facturación · ROAS promedio 10,3x</p>
+      </div>
     </div>
     <div class="results-strip" style="margin-top:32px;">
       <div class="result-box">
@@ -457,6 +480,18 @@
       <div class="result-box">
         <strong>+49%</strong>
         <span>facturación<br>mes a mes</span>
+      </div>
+      <div class="result-box">
+        <strong>$56,9M</strong>
+        <span>facturación<br>generada en ads</span>
+      </div>
+      <div class="result-box">
+        <strong>599</strong>
+        <span>ventas<br>generadas</span>
+      </div>
+      <div class="result-box">
+        <strong>10,3x</strong>
+        <span>ROAS<br>promedio</span>
       </div>
     </div>
   </div>
@@ -468,7 +503,7 @@
     <p class="section-label">¿Listo para crecer?</p>
     <h2>Hablemos de tu negocio.</h2>
     <p>Contanos en qué posición está tu tienda hoy y te decimos cómo la escalamos.</p>
-    <a href="https://wa.me/5491100000000?text=Hola!%20Vi%20los%20resultados%20de%20Flora%20Marketing%20y%20quiero%20saber%20m%C3%A1s" class="cta-btn" target="_blank">
+    <a href="https://wa.me/5493483463130?text=Hola!%20Vi%20los%20resultados%20de%20Flora%20Marketing%20y%20quiero%20saber%20m%C3%A1s" class="cta-btn" target="_blank">
       Escribime por WhatsApp →
     </a>
   </div>
