@@ -178,6 +178,45 @@
     /* ── SERVICIOS ── */
     .servicios-section { background: var(--beige-oscuro); }
 
+    .card-link { cursor: pointer; display: flex; flex-direction: column; }
+    .card-link:hover { box-shadow: 0 8px 24px rgba(61,43,79,.16); }
+    .card-link:focus-visible { outline: 3px solid var(--lila-oscuro); outline-offset: 3px; }
+    .card-more { margin-top: auto; padding-top: 18px; font-weight: 700; font-size: .92rem; }
+
+    /* ── DETALLE DE SERVICIO ── */
+    dialog.modal {
+      margin: auto; width: min(880px, calc(100% - 24px)); max-height: 90vh;
+      border: 0; border-radius: 22px; padding: 0; background: var(--beige); color: var(--ciruela);
+      overflow-y: auto; overscroll-behavior: contain;
+    }
+    dialog.modal::backdrop { background: rgba(33,22,45,.78); }
+    body:has(dialog[open]) { overflow: hidden; }
+    .modal-bar { position: sticky; top: 0; z-index: 2; height: 0; display: flex; justify-content: flex-end; }
+    .modal-close {
+      margin: 14px 14px 0 0; width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%;
+      background: var(--ciruela); color: var(--beige); font-size: 1.5rem; line-height: 1; cursor: pointer;
+    }
+    .modal-body { padding: 44px 36px 40px; }
+    .modal-body h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.2; margin-bottom: 14px; padding-right: 30px; }
+    .modal-body h3 { font-size: 1.15rem; margin: 36px 0 16px; }
+    .modal-body p, .modal-body li { line-height: 1.7; }
+    .modal-body ul { margin: 14px 0 0 20px; }
+    .nums { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+    .nums div { flex: 1; min-width: 150px; background: var(--lila); border-radius: 12px; padding: 18px; text-align: center; }
+    .nums strong { display: block; font-size: 1.7rem; }
+    .nums span { font-family: 'Patrick Hand', cursive; }
+    .galeria { columns: 3 210px; column-gap: 14px; }
+    .galeria.ancha { columns: 2 280px; }
+    .galeria figure { break-inside: avoid; margin-bottom: 14px; }
+    .galeria img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid rgba(61,43,79,.15); }
+    .galeria figcaption { font-family: 'Patrick Hand', cursive; opacity: .75; margin-top: 6px; line-height: 1.4; }
+    .modal-body .cta-btn { margin-top: 30px; }
+    .insta { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+    .insta > div { flex: 1 1 260px; max-width: 360px; min-width: 0; }
+    .insta iframe { width: 100%; height: 640px; border: 1px solid rgba(61,43,79,.15); border-radius: 12px; background: #fff; }
+    .insta a { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--ciruela); }
+    @media (max-width: 600px) { .modal-body { padding: 56px 18px 30px; } }
+
     /* ── MÁS TESTIMONIOS ── */
     .mas-testimonios { background: var(--beige); overflow: hidden; }
     .marquee-wrapper { overflow: hidden; margin-top: 44px; }
@@ -387,7 +426,7 @@
 <!-- TESTIMONIOS ACE -->
 <section class="testimonios-ace">
   <div class="container on-dark">
-    <p class="section-label">Los mensajes hablan por sí solos.</p>
+    <p class="section-label">04 / Los mensajes hablan por sí solos</p>
     <h2 class="section-title" style="color:var(--beige)">Lo que dice el cliente.</h2>
     <div class="capturas-wa">
       <img src="capturas/testimonio-1.png" alt="Mensaje cliente WhatsApp">
@@ -403,37 +442,43 @@
   <div class="container">
     <p class="section-label">05 / Qué ofrecemos</p>
     <h2 class="section-title">Servicios para escalar tu ecommerce.</h2>
-    <p class="section-body">Trabajamos con negocios físicos con trayectoria que quieren empezar a vender online. Esto es lo que hacemos:</p>
+    <p class="section-body">Trabajamos con negocios físicos con trayectoria que quieren empezar a vender online. Tocá cada servicio para ver más:</p>
     <div class="cards-grid" style="margin-top:40px;">
-      <div class="card" style="background:var(--beige);border-color:var(--lila-oscuro);opacity:1;">
+      <div class="card card-link" role="button" tabindex="0" aria-haspopup="dialog" data-modal="m-meta" style="background:var(--beige);border-color:var(--lila-oscuro);opacity:1;">
         <span class="card-num" style="color:var(--lila-oscuro)">01</span>
         <h3 style="color:var(--ciruela)">Meta Ads</h3>
         <p style="color:var(--ciruela)">Estrategia y gestión de publicidad en Facebook e Instagram para generar ventas consistentes.</p>
+        <span class="card-more" style="color:var(--lila-oscuro)">Ver más →</span>
       </div>
-      <div class="card" style="background:var(--beige);border-color:var(--lila-oscuro);">
+      <div class="card card-link" role="button" tabindex="0" aria-haspopup="dialog" data-modal="m-contenido" style="background:var(--beige);border-color:var(--lila-oscuro);">
         <span class="card-num" style="color:var(--lila-oscuro)">02</span>
         <h3 style="color:var(--ciruela)">Contenido para anuncios</h3>
         <p style="color:var(--ciruela)">Producimos videos y fotos en tu local, pensados específicamente para campañas que convierten.</p>
+        <span class="card-more" style="color:var(--lila-oscuro)">Ver más →</span>
       </div>
-      <div class="card" style="background:var(--beige);border-color:var(--lila-oscuro);">
+      <div class="card card-link" role="button" tabindex="0" aria-haspopup="dialog" data-modal="m-tienda" style="background:var(--beige);border-color:var(--lila-oscuro);">
         <span class="card-num" style="color:var(--lila-oscuro)">03</span>
         <h3 style="color:var(--ciruela)">Tienda Nube / ecommerce</h3>
         <p style="color:var(--ciruela)">Optimizamos tu tienda online para reducir el abandono y aumentar la conversión.</p>
+        <span class="card-more" style="color:var(--lila-oscuro)">Ver más →</span>
       </div>
-      <div class="card" style="background:var(--beige);border-color:var(--lila-oscuro);">
+      <div class="card card-link" role="button" tabindex="0" aria-haspopup="dialog" data-modal="m-estudio" style="background:var(--beige);border-color:var(--lila-oscuro);">
         <span class="card-num" style="color:var(--lila-oscuro)">04</span>
         <h3 style="color:var(--ciruela)">Fotografía profesional en estudio</h3>
         <p style="color:var(--ciruela)">Fotos de producto para tu tienda online, landing y redes. El producto que vendés, presentado como se merece.</p>
+        <span class="card-more" style="color:var(--lila-oscuro)">Ver más →</span>
       </div>
-      <div class="card" style="background:var(--beige);border-color:var(--lila-oscuro);">
+      <div class="card card-link" role="button" tabindex="0" aria-haspopup="dialog" data-modal="m-eventos" style="background:var(--beige);border-color:var(--lila-oscuro);">
         <span class="card-num" style="color:var(--lila-oscuro)">05</span>
         <h3 style="color:var(--ciruela)">Coberturas y merch para eventos</h3>
         <p style="color:var(--ciruela)">Cubrimos tus eventos con foto y video, y producimos merch personalizado para que tu marca esté en todos lados.</p>
+        <span class="card-more" style="color:var(--lila-oscuro)">Ver más →</span>
       </div>
-      <div class="card" style="background:var(--ciruela);border-color:var(--lila-oscuro);">
+      <div class="card card-link" role="button" tabindex="0" aria-haspopup="dialog" data-modal="m-auditoria" style="background:var(--ciruela);border-color:var(--lila-oscuro);">
         <span class="card-num" style="color:var(--lila)">06</span>
         <h3 style="color:var(--beige)">Auditoría de negocio y cuenta publicitaria</h3>
         <p style="color:var(--lila);opacity:.85">Una sesión de una hora donde analizamos tu cuenta de Meta Ads, tu negocio y tu estrategia — y te decimos exactamente qué cambiar. Para los que quieren un segundo par de ojos sin comprometerse a un servicio mensual.</p>
+        <span class="card-more" style="color:var(--lila)">Ver más →</span>
       </div>
     </div>
   </div>
@@ -544,6 +589,151 @@
   <p>@floramarketing.ar</p>
   <p>Hecho con 💜 en Argentina</p>
 </footer>
+
+<!-- DETALLE DE CADA SERVICIO -->
+<dialog class="modal" id="m-meta" aria-labelledby="t-meta">
+  <div class="modal-bar"><button type="button" class="modal-close" aria-label="Cerrar">×</button></div>
+  <div class="modal-body">
+      <h2 id="t-meta">Meta Ads</h2>
+      <p>Armamos y gestionamos tus campañas en Facebook e Instagram: a quién le hablamos, con qué mensaje y cuánto invertimos. Seguimos los números y ajustamos para que la publicidad termine en ventas.</p>
+      <div class="nums"><div><strong>599</strong><span>ventas del 1 al 17 de diciembre</span></div><div><strong>$56,9M</strong><span>facturación generada en ads</span></div><div><strong>10,3x</strong><span>ROAS promedio</span></div></div>
+      <h3>Resultados</h3>
+      <div class="galeria ancha">
+        <figure><img src="capturas/resultado-meta-ads.png" alt="Resultados de Meta Ads" loading="lazy"><figcaption>Diciembre (del 1 al 17) en Meta Ads</figcaption></figure>
+        <figure><img src="capturas/resultado-facturacion-nov.jpg" alt="Facturación de noviembre" loading="lazy"><figcaption>Facturación en noviembre: $34.039.385</figcaption></figure>
+        <figure><img src="capturas/resultado-compras.jpg" alt="Aumento de compras" loading="lazy"><figcaption>Compras: +69% vs el mes anterior</figcaption></figure>
+        <figure><img src="capturas/resultado-conversion.jpg" alt="Aumento del valor de conversión" loading="lazy"><figcaption>Valor de conversión: +66,9% vs mes anterior</figcaption></figure>
+        <figure><img src="capturas/resultado-facturacion-dic.jpg" alt="Facturación de diciembre" loading="lazy"><figcaption>Facturación en diciembre: $27.290.965</figcaption></figure>
+      </div>
+      <h3>Lo que dicen los clientes</h3>
+      <div class="galeria ancha">
+        <figure><img src="capturas/mas-testi-3.jpg" alt="Mensaje de cliente" loading="lazy"></figure>
+        <figure><img src="capturas/mas-testi-1.jpg" alt="Mensaje de cliente" loading="lazy"></figure>
+        <figure><img src="capturas/mas-testi-4.jpg" alt="Mensaje de cliente" loading="lazy"></figure>
+        <figure><img src="capturas/mas-testi-2.jpg" alt="Mensaje de cliente" loading="lazy"></figure>
+        <figure><img src="capturas/testimonio-2.png" alt="Mensaje de cliente" loading="lazy"></figure>
+        <figure><img src="capturas/testimonio-3.png" alt="Mensaje de cliente" loading="lazy"></figure>
+      </div>
+      <a class="cta-btn" target="_blank" href="https://wa.me/5493483463130?text=Hola%21%20Quiero%20saber%20m%C3%A1s%20sobre%20Meta%20Ads">Quiero vender con Meta Ads →</a>
+  </div>
+</dialog>
+
+<dialog class="modal" id="m-contenido" aria-labelledby="t-contenido">
+  <div class="modal-bar"><button type="button" class="modal-close" aria-label="Cerrar">×</button></div>
+  <div class="modal-body">
+      <h2 id="t-contenido">Contenido para anuncios</h2>
+      <p>Vamos a tu local, filmamos, editamos y producimos los videos y fotos que necesitan los anuncios. No es contenido para rellenar el feed: está pensado para mostrar tu producto y vender.</p>
+      <ul><li>Definimos qué mostrar y cómo hablarle a tu público.</li><li>Grabamos en tu local.</li><li>Editamos las piezas para usarlas en las campañas.</li></ul>
+      <h3>Un caso: local de indumentaria deportiva en La Plata</h3>
+      <p>Contenido grabado en el local, junto con la estrategia de Meta Ads y la optimización de la tienda.</p>
+      <div class="nums"><div><strong>$7,8M</strong><span>facturación en abril</span></div><div><strong>$19,4M</strong><span>en mayo, primer mes</span></div><div><strong>101</strong><span>ventas en mayo (eran 51)</span></div></div>
+      <a class="cta-btn" target="_blank" href="https://wa.me/5493483463130?text=Hola%21%20Quiero%20saber%20m%C3%A1s%20sobre%20contenido%20para%20anuncios">Quiero contenido para mis anuncios →</a>
+  </div>
+</dialog>
+
+<dialog class="modal" id="m-tienda" aria-labelledby="t-tienda">
+  <div class="modal-bar"><button type="button" class="modal-close" aria-label="Cerrar">×</button></div>
+  <div class="modal-body">
+      <h2 id="t-tienda">Tienda Nube / ecommerce</h2>
+      <p>Revisamos tu tienda online y mejoramos lo que frena la compra, para que la gente que llega desde los anuncios termine comprando.</p>
+      <p style="margin-top:14px">Estos cambios hacen que aumente tu <strong>porcentaje de conversión</strong> sin tener que subir el presupuesto en anuncios: solo se mejora el proceso de compra de quien entra a tu tienda.</p>
+      <h3>Resultados: tienda de indumentaria de La Plata</h3>
+      <div class="nums"><div><strong>51 → 123</strong><span>ventas por mes, de abril a septiembre</span></div><div><strong>$28M</strong><span>facturación en septiembre</span></div></div>
+      <p style="margin:14px 0 18px">Con la tienda optimizada, Meta Ads y contenido trabajando juntos.</p>
+      <div class="galeria ancha">
+        <figure><img src="capturas/resultados-abril.png" alt="Panel de Tienda Nube en abril" loading="lazy"><figcaption>Abril</figcaption></figure>
+        <figure><img src="capturas/resultados-septiembre.png" alt="Panel de Tienda Nube en septiembre" loading="lazy"><figcaption>Septiembre</figcaption></figure>
+      </div>
+      <h3>Lo que dicen los clientes</h3>
+      <div class="galeria ancha">
+        <figure><img src="capturas/testimonio-4.png" alt="Mensaje de cliente" loading="lazy"></figure>
+        <figure><img src="capturas/testimonio-1.png" alt="Mensaje de cliente" loading="lazy"></figure>
+      </div>
+      <a class="cta-btn" target="_blank" href="https://wa.me/5493483463130?text=Hola%21%20Quiero%20saber%20m%C3%A1s%20sobre%20mi%20tienda%20online">Quiero mejorar mi tienda →</a>
+  </div>
+</dialog>
+
+<dialog class="modal" id="m-estudio" aria-labelledby="t-estudio">
+  <div class="modal-bar"><button type="button" class="modal-close" aria-label="Cerrar">×</button></div>
+  <div class="modal-body">
+      <h2 id="t-estudio">Fotografía profesional en estudio</h2>
+      <p>Sacamos fotos de tu producto para la tienda online, la landing, las redes y los anuncios. Cuidamos la luz, la composición y los detalles para que el producto se destaque y dé ganas de comprarlo.</p>
+      <h3>Algunas de nuestras fotos</h3>
+      <div class="galeria">
+        <figure><img src="capturas/estudio-foto-1.jpg" alt="Fotografía de producto en estudio" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-foto-3.jpg" alt="Fotografía de producto en estudio" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-foto-2.jpg" alt="Fotografía de producto en estudio" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-foto-4.jpg" alt="Fotografía de producto en estudio" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-foto-5.jpg" alt="Fotografía de producto en estudio" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-foto-6.jpg" alt="Fotografía de producto en estudio" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-foto-8.jpg" alt="Fotografía de producto en estudio" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-foto-7.jpg" alt="Fotografía de producto en estudio" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-foto-9.jpg" alt="Fotografía de producto en estudio" loading="lazy"></figure>
+      </div>
+      <h3>Reseñas</h3>
+      <div class="galeria">
+        <figure><img src="capturas/estudio-testi-1.png" alt="Reseña de fotografía de producto" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-testi-2.png" alt="Reseña de fotografía de producto" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-testi-3.png" alt="Reseña de fotografía de producto" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-testi-4.png" alt="Reseña de fotografía de producto" loading="lazy"></figure>
+        <figure><img src="capturas/estudio-testi-5.png" alt="Reseña de fotografía de producto" loading="lazy"></figure>
+      </div>
+      <a class="cta-btn" target="_blank" href="https://wa.me/5493483463130?text=Hola%21%20Quiero%20saber%20m%C3%A1s%20sobre%20fotograf%C3%ADa%20en%20estudio">Quiero fotos de mi producto →</a>
+  </div>
+</dialog>
+
+<dialog class="modal" id="m-eventos" aria-labelledby="t-eventos">
+  <div class="modal-bar"><button type="button" class="modal-close" aria-label="Cerrar">×</button></div>
+  <div class="modal-body">
+      <h2 id="t-eventos">Coberturas y merch para eventos</h2>
+      <p>Si tu negocio organiza o participa en un evento, nos ocupamos de que se vea y se recuerde.</p>
+      <ul><li>Cobertura en foto y video.</li><li>Contenido para tus redes y anuncios.</li><li>Merch personalizado con tu marca.</li></ul>
+      <h3>Un aniversario que cubrimos</h3>
+      <p style="margin-bottom:18px">Cobertura en foto y video, y merch con la marca para el festejo de una tienda.</p>
+      <div class="insta">
+        <div>
+          <iframe src="https://www.instagram.com/p/DgdjdaGkUUD/embed/" title="Fotos del evento en Instagram" loading="lazy" scrolling="no" allowfullscreen></iframe>
+          <a href="https://www.instagram.com/p/DgdjdaGkUUD/" target="_blank" rel="noopener">Ver las fotos en Instagram →</a>
+        </div>
+        <div>
+          <iframe src="https://www.instagram.com/reel/DgGRwc7htYN/embed/" title="Video del evento en Instagram" loading="lazy" scrolling="no" allowfullscreen></iframe>
+          <a href="https://www.instagram.com/reel/DgGRwc7htYN/" target="_blank" rel="noopener">Ver el video en Instagram →</a>
+        </div>
+      </div>
+      <a class="cta-btn" target="_blank" href="https://wa.me/5493483463130?text=Hola%21%20Quiero%20consultar%20por%20cobertura%20y%20merch%20para%20un%20evento">Consultar por mi evento →</a>
+  </div>
+</dialog>
+
+<dialog class="modal" id="m-auditoria" aria-labelledby="t-auditoria">
+  <div class="modal-bar"><button type="button" class="modal-close" aria-label="Cerrar">×</button></div>
+  <div class="modal-body">
+      <h2 id="t-auditoria">Auditoría de negocio y cuenta publicitaria</h2>
+      <p>Muchas veces quien tiene un negocio toma todas las decisiones en soledad y no tiene con quién debatirlas. Esta sesión es ese espacio: una hora para mirar juntas tu negocio y tu publicidad.</p>
+      <h3>Qué hacemos en la hora</h3>
+      <ul><li>Analizamos tu cuenta publicitaria de Meta Ads.</li><li>Miramos tu negocio: producto, tienda y forma de vender.</li><li>Te damos una devolución con qué mejorar y cómo.</li></ul>
+      <p style="margin-top:18px">Es un servicio con su propio valor, sin necesidad de contratar un mensual.</p>
+      <a class="cta-btn" target="_blank" href="https://wa.me/5493483463130?text=Hola%21%20Quiero%20saber%20m%C3%A1s%20sobre%20la%20auditor%C3%ADa">Quiero mi auditoría →</a>
+  </div>
+</dialog>
+
+<script>
+  document.querySelectorAll('[data-modal]').forEach(function (card) {
+    function abrir() {
+      var d = document.getElementById(card.dataset.modal);
+      d.showModal();
+      d.scrollTop = 0;
+    }
+    card.addEventListener('click', abrir);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); }
+    });
+  });
+  document.querySelectorAll('dialog.modal').forEach(function (d) {
+    d.addEventListener('click', function (e) {
+      if (e.target === d || e.target.closest('.modal-close')) d.close();
+    });
+  });
+</script>
 
 </body>
 </html>
