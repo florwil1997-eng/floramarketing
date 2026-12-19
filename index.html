@@ -211,10 +211,7 @@
     .galeria img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid rgba(61,43,79,.15); }
     .galeria figcaption { font-family: 'Patrick Hand', cursive; opacity: .75; margin-top: 6px; line-height: 1.4; }
     .modal-body .cta-btn { margin-top: 30px; }
-    .insta { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
-    .insta > div { flex: 1 1 260px; max-width: 360px; min-width: 0; }
-    .insta iframe { width: 100%; height: 640px; border: 1px solid rgba(61,43,79,.15); border-radius: 12px; background: #fff; }
-    .insta a { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--ciruela); }
+    .evento-video { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 20px; border-radius: 12px; background: #000; }
     @media (max-width: 600px) { .modal-body { padding: 56px 18px 30px; } }
 
     /* ── MÁS TESTIMONIOS ── */
@@ -690,15 +687,15 @@
       <ul><li>Cobertura en foto y video.</li><li>Contenido para tus redes y anuncios.</li><li>Merch personalizado con tu marca.</li></ul>
       <h3>Un aniversario que cubrimos</h3>
       <p style="margin-bottom:18px">Cobertura en foto y video, y merch con la marca para el festejo de una tienda.</p>
-      <div class="insta">
-        <div>
-          <iframe src="https://www.instagram.com/p/DgdjdaGkUUD/embed/" title="Fotos del evento en Instagram" loading="lazy" scrolling="no" allowfullscreen></iframe>
-          <a href="https://www.instagram.com/p/DgdjdaGkUUD/" target="_blank" rel="noopener">Ver las fotos en Instagram →</a>
-        </div>
-        <div>
-          <iframe src="https://www.instagram.com/reel/DgGRwc7htYN/embed/" title="Video del evento en Instagram" loading="lazy" scrolling="no" allowfullscreen></iframe>
-          <a href="https://www.instagram.com/reel/DgGRwc7htYN/" target="_blank" rel="noopener">Ver el video en Instagram →</a>
-        </div>
+      <video class="evento-video" src="capturas/evento-video.mp4" poster="capturas/evento-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Video corto del evento"></video>
+      <div class="galeria">
+        <figure><img src="capturas/evento-2.jpg" alt="Foto del evento" loading="lazy"></figure>
+        <figure><img src="capturas/evento-3.jpg" alt="Foto del evento" loading="lazy"></figure>
+        <figure><img src="capturas/evento-4.jpg" alt="Foto del evento" loading="lazy"></figure>
+        <figure><img src="capturas/evento-5.jpg" alt="Foto del evento" loading="lazy"></figure>
+        <figure><img src="capturas/evento-6.jpg" alt="Foto del evento" loading="lazy"></figure>
+        <figure><img src="capturas/evento-7.jpg" alt="Foto del evento" loading="lazy"></figure>
+        <figure><img src="capturas/evento-8.jpg" alt="Foto del evento" loading="lazy"></figure>
       </div>
       <a class="cta-btn" target="_blank" href="https://wa.me/5493483463130?text=Hola%21%20Quiero%20consultar%20por%20cobertura%20y%20merch%20para%20un%20evento">Consultar por mi evento →</a>
   </div>
